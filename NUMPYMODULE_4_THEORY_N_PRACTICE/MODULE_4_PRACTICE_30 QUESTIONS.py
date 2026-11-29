@@ -258,216 +258,367 @@ import numpy as np
 
 # print(result)
 
-# Q8. Column Selection
-# using the saame array
-import numpy as np
+# # Q8. Column Selection
+# # using the saame array
+# import numpy as np
 
-arr = np.array([
-    [10, 20, 30, 40, 50, 60],
-    [11, 21, 31, 41, 51, 61],
-    [12, 22, 32, 42, 52, 62],
-    [13, 23, 33, 43, 53, 63],
-    [14, 24, 34, 44, 54, 64],
-    [15, 25, 35, 45, 55, 65]
-])
+# arr = np.array([
+#     [10, 20, 30, 40, 50, 60],
+#     [11, 21, 31, 41, 51, 61],
+#     [12, 22, 32, 42, 52, 62],
+#     [13, 23, 33, 43, 53, 63],
+#     [14, 24, 34, 44, 54, 64],
+#     [15, 25, 35, 45, 55, 65]
+# ])
 
-print(arr)
+# print(arr)
 
-# Extract columns 0 and 3.
-print(arr[:,[0,3]])
+# # Extract columns 0 and 3.
+# print(arr[:,[0,3]])
 
-# Extract columns 1, 2 and 4.
-print(arr[:,[1,2,3]])
+# # Extract columns 1, 2 and 4.
+# print(arr[:,[1,2,3]])
 
-# Reverse the column order.
-print(arr[:,::-1])
+# # Reverse the column order.
+# print(arr[:,::-1])
 
-# Select rows 0, 2, 4 and columns 1, 3, 5 using paired indexing.
-print(arr[[0,2,4],[1,3,5]])  # the output will be [20 42 64]
+# # Select rows 0, 2, 4 and columns 1, 3, 5 using paired indexing.
+# print(arr[[0,2,4],[1,3,5]])  # the output will be [20 42 64]
 
-# to select specific rows and column
-print(arr[np.ix_([0,2,4],[1,3,5])])
-
-
-# Q9. Master np.ix_()
-arr = np.arange(1, 101).reshape(10, 10)
+# # to select specific rows and column
+# print(arr[np.ix_([0,2,4],[1,3,5])])
 
 
-# Select rows [0, 2, 4] and columns [1, 3, 5].
-print(arr[np.ix_([0,2,4],[1,3,5])])
-
-# Select rows [1, 5, 8] and columns [0, 4, 9].
-print(arr[np.ix_([1,5,8],[0,4,9])])
-
-# Extract a 3 × 3 submatrix
-print(arr[np.ix_([2,3,4],[2,3,4])])
+# # Q9. Master np.ix_()
+# arr = np.arange(1, 101).reshape(10, 10)
 
 
-# Q10. Copy vs View
+# # Select rows [0, 2, 4] and columns [1, 3, 5].
+# print(arr[np.ix_([0,2,4],[1,3,5])])
 
-arr = np.arange(1, 11)
+# # Select rows [1, 5, 8] and columns [0, 4, 9].
+# print(arr[np.ix_([1,5,8],[0,4,9])])
 
-# Create a slice from index 2 to 7.
-result = arr[2:8].copy()
-print(result)
-
-# Create a fancy-indexed array using [2, 3, 4, 5, 6].
-result_1 = arr[[2, 3, 4, 5, 6]]
-print(result_1)
-
-# Modify both extracted arrays.
-
-result[0] = 999
-result_1[0] = 888
-
-# Check original array
-print("Original:", arr)
-print("View:", result)
-print("Fancy Indexing Copy:", result_1)
-
-# Q11. Sorting Mastery
-arr = np.array([45, 12, 89, 34, 67, 23, 90, 10])
-
-# Sort ascending.
-print(np.sort(arr))
-# Sort descending. 
-print(np.sort(arr)[::-1])
-# Sort without modifying the original.
-result = np.sort(arr).copy()
-print(result)
-print(arr)
-
-# Find the three largest values.
-result_2 = (np.sort(arr)[-3:][::-1])
-print(result_2)
-
-# Q12 2d sorting
-
-arr = np.array([
-    [40, 10, 30],
-    [90, 60, 80],
-    [20, 50, 70]
-])
-
-# Sort row-wise.
-print(np.sort(arr,axis =1))
-# Sort column-wise.
-print(np.sort(arr,axis =0))
-
-# Flatten and sort.
-print(np.sort(arr,axis = None))
-
-# Find maximum in each row.
-print(np.min(arr,axis =1))
-
-# Find minimum in each column.
-print(np.min(arr,axis =0))
-
-# Q13. Student Ranking Using argsort
-names = np.array(["A", "B", "C", "D", "E"])
-
-marks = np.array([75, 90, 45, 85, 60])
-
-# Find indices that sort marks ascending.
-print(np.argsort(marks))
-
-# Display students in ascending order.
-index = np.argsort(marks)
-
-print(names[index])
-print(marks[index])
-
-# Display students in descending order.
-index = np.argsort(marks)[::-1]
-
-print(names[index])
-print(marks[index])
-
-# Find the top two students.
-index = np.argsort(marks)[::-1][:2]
-
-print(names[index])
-print(marks[index])
-
-# Display names alongside their marks.
-index = np.argsort(marks)
-
-sorted_names = names[index]
-sorted_marks = marks[index]
-
-for name, mark in zip(sorted_names, sorted_marks):
-    print(name, mark)
-
-# Q14. Searching Operations
-arr = np.array([10, 20, 30, 40, 50, 60, 70])
-
-# Find maximum and minimum indices.
-print(np.argmin(arr))
-print(np.argmax(arr))
-
-# Find insertion position of 35.
-print(np.searchsorted(arr,35))
-
-# Find insertion positions of [15, 25, 55, 75].
-
-print(np.searchsorted(arr,[15, 25, 55, 75]))
-
-# Find indices of values greater than 40.
-print(np.where(arr> 40)[0])
-
-# Q15. Advanced Top-K Problem
-
-arr = np.array([45, 90, 12, 78, 99, 34, 67, 88, 56])
-# Find the three smallest values using np.partition().
-print(np.partition(arr,3)[:3])
-
-# Find the three largest values.
-print(np.partition(arr,-3)[-3:])
-
-# Sort those three largest values in descending order.
-print(np.sort(np.partition(arr, -3)[-3:])[::-1])
+# # Extract a 3 × 3 submatrix
+# print(arr[np.ix_([2,3,4],[2,3,4])])
 
 
-# Compare np.partition() with np.sort().
-print(np.sort(arr))
-print(np.partition(arr,3))
+# # Q10. Copy vs View
+
+# arr = np.arange(1, 11)
+
+# # Create a slice from index 2 to 7.
+# result = arr[2:8].copy()
+# print(result)
+
+# # Create a fancy-indexed array using [2, 3, 4, 5, 6].
+# result_1 = arr[[2, 3, 4, 5, 6]]
+# print(result_1)
+
+# # Modify both extracted arrays.
+
+# result[0] = 999
+# result_1[0] = 888
+
+# # Check original array
+# print("Original:", arr)
+# print("View:", result)
+# print("Fancy Indexing Copy:", result_1)
+
+# # Q11. Sorting Mastery
+# arr = np.array([45, 12, 89, 34, 67, 23, 90, 10])
+
+# # Sort ascending.
+# print(np.sort(arr))
+# # Sort descending. 
+# print(np.sort(arr)[::-1])
+# # Sort without modifying the original.
+# result = np.sort(arr).copy()
+# print(result)
+# print(arr)
+
+# # Find the three largest values.
+# result_2 = (np.sort(arr)[-3:][::-1])
+# print(result_2)
+
+# # Q12 2d sorting
+
+# arr = np.array([
+#     [40, 10, 30],
+#     [90, 60, 80],
+#     [20, 50, 70]
+# ])
+
+# # Sort row-wise.
+# print(np.sort(arr,axis =1))
+# # Sort column-wise.
+# print(np.sort(arr,axis =0))
+
+# # Flatten and sort.
+# print(np.sort(arr,axis = None))
+
+# # Find maximum in each row.
+# print(np.min(arr,axis =1))
+
+# # Find minimum in each column.
+# print(np.min(arr,axis =0))
+
+# # Q13. Student Ranking Using argsort
+# names = np.array(["A", "B", "C", "D", "E"])
+
+# marks = np.array([75, 90, 45, 85, 60])
+
+# # Find indices that sort marks ascending.
+# print(np.argsort(marks))
+
+# # Display students in ascending order.
+# index = np.argsort(marks)
+
+# print(names[index])
+# print(marks[index])
+
+# # Display students in descending order.
+# index = np.argsort(marks)[::-1]
+
+# print(names[index])
+# print(marks[index])
+
+# # Find the top two students.
+# index = np.argsort(marks)[::-1][:2]
+
+# print(names[index])
+# print(marks[index])
+
+# # Display names alongside their marks.
+# index = np.argsort(marks)
+
+# sorted_names = names[index]
+# sorted_marks = marks[index]
+
+# for name, mark in zip(sorted_names, sorted_marks):
+#     print(name, mark)
+
+# # Q14. Searching Operations
+# arr = np.array([10, 20, 30, 40, 50, 60, 70])
+
+# # Find maximum and minimum indices.
+# print(np.argmin(arr))
+# print(np.argmax(arr))
+
+# # Find insertion position of 35.
+# print(np.searchsorted(arr,35))
+
+# # Find insertion positions of [15, 25, 55, 75].
+
+# print(np.searchsorted(arr,[15, 25, 55, 75]))
+
+# # Find indices of values greater than 40.
+# print(np.where(arr> 40)[0])
+
+# # Q15. Advanced Top-K Problem
+
+# arr = np.array([45, 90, 12, 78, 99, 34, 67, 88, 56])
+# # Find the three smallest values using np.partition().
+# print(np.partition(arr,3)[:3])
+
+# # Find the three largest values.
+# print(np.partition(arr,-3)[-3:])
+
+# # Sort those three largest values in descending order.
+# print(np.sort(np.partition(arr, -3)[-3:])[::-1])
 
 
-# Part 4 – Unique Values (Q16–Q20)
-# Q16 UNIQUE VALUES
-arr = np.array([10, 20, 10, 30, 40, 20, 50, 30])
-# Find unique values.
-print(np.unique(arr))
-
-# Count unique values.
-unique,count = np.unique(arr,return_counts = True)
-print(unique)
-print(count)
-# Find how many duplicate occurrences exist.
-only_duplicate = count >= 2
-print(only_duplicate)
-
-# Return unique values in ascending order.
-print(np.sort(unique))
+# # Compare np.partition() with np.sort().
+# print(np.sort(arr))
+# print(np.partition(arr,3))
 
 
-# Q17. Frequency Analysis
-arr = np.array([10, 20, 10, 30, 20, 10, 40, 30, 10])
-# Find unique values and counts.
-unique,count = np.unique(arr,return_counts = True)
-print(unique)
-print(count)
+# # Part 4 – Unique Values (Q16–Q20)
+# # Q16 UNIQUE VALUES
+# arr = np.array([10, 20, 10, 30, 40, 20, 50, 30])
+# # Find unique values.
+# print(np.unique(arr))
 
-# Find the most frequent value.
-index = np.argmax(count)
-mostfrequent = unique[index]
-print(mostfrequent)
+# # Count unique values.
+# unique,count = np.unique(arr,return_counts = True)
+# print(unique)
+# print(count)
+# # Find how many duplicate occurrences exist.
+# only_duplicate = count >= 2
+# print(only_duplicate)
 
-# Find the least frequent value.
-index = np.argmin(count)
-leastfrequent = unique[index]
-print(leastfrequent)
+# # Return unique values in ascending order.
+# print(np.sort(unique))
 
-# Calculate frequency percentages.
-frequency_percentage = [int(x/len(arr)*100) for x in count]
-print(frequency_percentage)
+
+# # Q17. Frequency Analysis
+# arr = np.array([10, 20, 10, 30, 20, 10, 40, 30, 10])
+# # Find unique values and counts.
+# unique,count = np.unique(arr,return_counts = True)
+# print(unique)
+# print(count)
+
+# # Find the most frequent value.
+# index = np.argmax(count)
+# mostfrequent = unique[index]
+# print(mostfrequent)
+
+# # Find the least frequent value.
+# index = np.argmin(count)
+# leastfrequent = unique[index]
+# print(leastfrequent)
+
+# # Calculate frequency percentages.
+# frequency_percentage = [int(x/len(arr)*100) for x in count]
+# print(frequency_percentage)
+
+# # Q18. First Occurrence Indices
+
+# arr = np.array([50, 20, 50, 30, 20, 40, 30])
+
+# # Find unique values.
+# unique = np.unique(arr)
+# print(unique)
+
+# # Find their first occurrence indices.
+# uniques,indices = np.unique(arr,return_index= True)
+# print(indices)
+
+# # Extract the original elements using those indices.
+# print(arr[indices])
+
+# # Explain return_index=True.
+# # it returns the index , where the orignaly placed 
+
+
+# # Q19. Inverse Indices
+# arr = np.array([10, 20, 10, 30, 20, 40])
+# # Find unique values and inverse indices.
+# unique , inverse = np.unique(arr,return_inverse=True)
+# print(unique)
+# print(inverse)
+# # Reconstruct the original array.
+# reconstructed = unique[inverse]
+# print(reconstructed)
+
+# # Explain how inverse indices map elements.
+
+# # Verify your reconstruction using np.array_equal().
+# print(np.array_equal(arr, reconstructed))
+
+
+# # Q20. Unique Values in 2D
+# arr = np.array([
+#     [10, 20, 30],
+#     [10, 20, 30],
+#     [40, 50, 60],
+#     [10, 20, 30],
+#     [70, 80, 90]
+# ])
+
+# # Find unique rows.
+# unique_row = np.unique(arr,axis = 0)
+# print(unique_row)
+
+# # Find unique columns.
+# unique_column = np.unique(arr,axis = 1)
+# print(unique_column)
+
+# # Count unique rows.
+# unique_row , counts= np.unique(arr,axis = 0,return_counts=True)
+# print(unique_row)
+# print(counts)
+
+# # Explain axis=0 and axis=1.
+# # axis zero searches rowwise and one searches column wise
+
+
+# # Q21. Random Numbers
+# # Using np.random.default_rng():
+# # - Generate 10 random integers between 1 and 100.
+# rng1 = np.random.default_rng(42)
+# randomnumbers= rng1.integers(1,10,size = 100)
+# print(randomnumbers)
+
+# # - Generate 20 random floating-point values.
+# rng2 = np.random.default_rng(42)
+# random_floats= rng2.random(20)
+# print(random_floats)
+
+# # - Generate a 5 × 5 random integer matrix.
+# matrix_5_X_5 = rng2.integers(1,10,size =(5,5))
+# print(matrix_5_X_5)
+
+# # - Generate random values between 50 and 100.
+# rng3 = np.random.default_rng(46)
+# random_values = rng3.integers(50,101,size = 50)
+# print(random_values)
+
+
+# Q22. Probability Distributions
+
+# Generate 1,000 values from:
+# - Uniform distribution.
+# A uniform distribution means every value within a
+#  specified interval has an equal probability of being selected.
+
+rng = np.random.default_rng(45)
+uniform_values= rng.uniform(1,1001,size = 1000)
+print(uniform_values)
+print(uniform_values.mean())
+
+# - Normal distribution with mean 100 and standard deviation 15.
+normal_distribution = rng.normal(
+    loc = 100,
+    scale= 15,
+    size = 1000
+)
+print(normal_distribution)
+
+# For each dataset:
+# - Calculate mean.
+print(np.mean(uniform_values))
+print(np.mean(normal_distribution))
+
+# - Calculate median.
+print(np.median(uniform_values))
+print(np.median(normal_distribution))
+
+# - Calculate standard deviation.
+print(np.std(uniform_values))
+print(np.std(normal_distribution))
+
+# comparision
+# -- for uniform distribution
+# What happens?
+# - Values are spread relatively evenly across the entire range.
+# - There is no central point where values must concentrate.
+# - The mean should be approximately 501.
+
+# for normal distribution
+# What happens?
+# - Most values concentrate around 100.
+# - Fewer values appear far away from 100.
+# - The mean should be approximately 100.
+# - Standard deviation should be approximately 15.
+
+
+# difference between uniform distribution and normal distribution
+##  uniform distribution
+# -- Equal probability density across the interval
+# -- flat-shaped graph
+# -- random numbers between 0 and 10
+
+
+## Normal distribution
+# -- values cluste around the mean
+# -- bell-shaped graph
+# -- Heights of people (approximately)
+
+
+# standard deviation
+# Standard Deviation (STD) tells us how far data values 
+# are spread out from their average (mean).
+# - Low STD: Values are close to the average.
+# - High STD: Values are far from the average.
+
